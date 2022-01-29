@@ -3,10 +3,57 @@
 
 Welcome to the AnimeWorld-API wiki!
 
-## Funzioni
+## HOW TO START
+
+### Installazione
+Questa libreria richiede [Python 3.6](https://www.python.org/) o superiore.
+
+È Possibile installarare la libreria tramite pip:
+```shell script
+pip install animeworld
+```
+
+### Utilizzo
+Per ricercare un anime per nome nel sito di animeWolrd è possibile usare la funzione find().
+```python
+import animeworld as aw
+
+res = aw.find("No game no life")
+print(res)
+```
+La funzione estituirà un dizionario contentente per chiave il nome dell'anime e per valore il link della pagina di animeworld.
+```python
+{
+	'name': 'No Game no Life',
+	'link': 'https://www.animeworld.tv/play/no-game-no-life.IJUH1'
+}
+```
+È Possibile anche scaricare gli episodi di un anime.
+```python
+import animeworld as aw
+
+anime = aw.Anime(link="https://www.animeworld.tv/play/danmachi-3.Ydt8-")
+for episodio in anime.getEpisodes():
+    print("Episodio Numero: ", episodio.number)
+        
+    if(episodio.download()):
+        print("scaricato")
+    else:
+        print("errore")
+
+    if x.number == '1': break
+```
+```
+Episodio Numero: 1
+scaricato
+```
+
+## DOCS
+
+### Funzioni
 - **def** [find](../Funzioni#def-find)
 
-## Classi
+### Classi
 - **class** [Anime](../Classi#class-anime)
 - **class** [Episodio](../Classi#class-episodio)
 - **class** [Server](../Classi#class-server)
@@ -17,7 +64,7 @@ Welcome to the AnimeWorld-API wiki!
 - **class** [Error404(_Exception_)](../Exceptions#class-error404)
 - **class** [DeprecatedLibrary(_Exception_)](../Exceptions#class-deprecatedlibrary)
 
-## Esempio
+### Esempio
 ```python
 import animeworld as aw
 
